@@ -1,0 +1,1320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bluekick — Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,700,900&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --primary: #3c9cff;
+    --primary-light: #d6eaff;
+    --primary-mid: #93c8ff;
+    --primary-dark: #1a6ec4;
+    --black: #1a1a1a;
+    --white: #fafafa;
+    --gray-100: #f4f4f4;
+    --gray-200: #e8e8e8;
+    --gray-300: #d0d0d0;
+    --gray-400: #aaaaaa;
+    --gray-500: #777777;
+    --gray-600: #444444;
+    --font-sans: 'Satoshi', sans-serif;
+    --font-serif: 'Instrument Serif', serif;
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 16px;
+    --radius-pill: 999px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-sans);
+    background: var(--white);
+    color: var(--black);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Layout */
+  .layout { display: flex; min-height: 100vh; }
+
+  .sidebar {
+    width: 220px;
+    min-width: 220px;
+    background: var(--black);
+    padding: 40px 24px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .sidebar-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 40px;
+  }
+
+  .sidebar-logo svg { width: 28px; height: 28px; flex-shrink: 0; }
+  .sidebar-logo svg path { fill: var(--white); }
+
+  .sidebar-brand {
+    color: var(--white);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+
+  .sidebar-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gray-400);
+    margin-bottom: 8px;
+    margin-top: 28px;
+  }
+
+  .sidebar-label:first-of-type { margin-top: 0; }
+
+  .sidebar a {
+    display: block;
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--gray-300);
+    text-decoration: none;
+    padding: 5px 0;
+    transition: color 0.15s;
+  }
+
+  .sidebar a:hover { color: var(--white); }
+
+  .main { flex: 1; padding: 64px 72px; max-width: 900px; }
+
+  /* Sections */
+  .section { margin-bottom: 80px; }
+
+  .section-eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--primary);
+    margin-bottom: 8px;
+  }
+
+  .section-title {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--black);
+    margin-bottom: 6px;
+    line-height: 1.2;
+  }
+
+  .section-desc {
+    font-size: 15px;
+    color: var(--gray-500);
+    margin-bottom: 36px;
+    max-width: 540px;
+    line-height: 1.7;
+  }
+
+  .divider {
+    border: none;
+    border-top: 1px solid var(--gray-200);
+    margin-bottom: 36px;
+  }
+
+  /* Hero header */
+  .ds-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 32px;
+    margin-bottom: 80px;
+    padding-bottom: 48px;
+    border-bottom: 1px solid var(--gray-200);
+  }
+
+  .ds-header-logo svg { width: 64px; height: 64px; }
+
+  .ds-header-text h1 {
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 10px;
+  }
+
+  .ds-header-text p {
+    font-size: 15px;
+    color: var(--gray-500);
+    line-height: 1.7;
+  }
+
+  .ds-header-meta {
+    margin-top: 20px;
+    display: flex;
+    gap: 20px;
+  }
+
+  .meta-item { font-size: 13px; }
+  .meta-item span:first-child { color: var(--gray-400); margin-right: 6px; }
+  .meta-item span:last-child { font-weight: 500; color: var(--black); }
+
+  /* ─── COLORS ─────────────────────────────── */
+
+  .color-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 32px;
+  }
+
+  .color-card {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 1px solid var(--gray-200);
+  }
+
+  .color-swatch {
+    height: 100px;
+    display: flex;
+    align-items: flex-end;
+    padding: 12px 16px;
+  }
+
+  .color-info { padding: 14px 16px; }
+
+  .color-name {
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+
+  .color-hex {
+    font-size: 12px;
+    font-family: 'Courier New', monospace;
+    color: var(--gray-500);
+    margin-bottom: 6px;
+  }
+
+  .color-role {
+    font-size: 11px;
+    color: var(--gray-400);
+    line-height: 1.5;
+  }
+
+  .tint-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 28px;
+    align-items: flex-start;
+  }
+
+  .tint-item { text-align: center; flex: 1; }
+
+  .tint-swatch {
+    height: 36px;
+    border-radius: var(--radius-sm);
+    margin-bottom: 6px;
+    border: 1px solid rgba(0,0,0,0.06);
+  }
+
+  .tint-label { font-size: 10px; color: var(--gray-500); display: block; }
+  .tint-hex { font-size: 10px; font-family: 'Courier New', monospace; color: var(--gray-400); display: block; }
+
+  /* Grey scale */
+  .grey-row {
+    display: flex;
+    gap: 0;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    border: 1px solid var(--gray-200);
+    margin-bottom: 8px;
+  }
+
+  .grey-step { flex: 1; height: 40px; }
+
+  .grey-labels {
+    display: flex;
+    gap: 0;
+    margin-top: 4px;
+  }
+
+  .grey-label-item { flex: 1; text-align: center; font-size: 10px; color: var(--gray-400); }
+
+  /* ─── TYPOGRAPHY ─────────────────────────── */
+
+  .type-specimen { margin-bottom: 40px; }
+
+  .type-scale-row {
+    display: flex;
+    align-items: baseline;
+    gap: 20px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--gray-200);
+  }
+
+  .type-scale-row:last-child { border-bottom: none; }
+
+  .type-meta {
+    min-width: 120px;
+    flex-shrink: 0;
+  }
+
+  .type-token {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--gray-400);
+    text-transform: uppercase;
+    display: block;
+  }
+
+  .type-spec {
+    font-size: 11px;
+    color: var(--gray-400);
+    display: block;
+    margin-top: 2px;
+  }
+
+  .type-preview-text { flex: 1; }
+
+  /* Font pairing card */
+  .pairing-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 36px;
+  }
+
+  .font-card {
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-lg);
+    padding: 28px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .font-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+
+  .font-card.primary::before { background: var(--black); }
+  .font-card.accent::before { background: var(--primary); }
+
+  .font-tag {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .font-card.primary .font-tag { color: var(--black); }
+  .font-card.accent .font-tag { color: var(--primary); }
+
+  .font-sample-large {
+    font-size: 38px;
+    line-height: 1.15;
+    margin-bottom: 12px;
+  }
+
+  .font-weights {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--gray-200);
+  }
+
+  .weight-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 14px;
+    font-family: var(--font-sans);
+  }
+
+  .weight-name { color: var(--gray-400); font-size: 12px; }
+
+  /* Typography in use */
+  .usage-example {
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-lg);
+    padding: 40px;
+    margin-bottom: 20px;
+    position: relative;
+  }
+
+  .usage-label {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gray-400);
+    background: var(--gray-100);
+    padding: 3px 8px;
+    border-radius: var(--radius-pill);
+  }
+
+  .eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gray-500);
+    margin-bottom: 10px;
+    display: block;
+  }
+
+  .heading-mix {
+    font-size: 42px;
+    font-weight: 700;
+    line-height: 1.1;
+    font-family: var(--font-sans);
+    margin-bottom: 16px;
+  }
+
+  .heading-mix em {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    color: var(--primary);
+  }
+
+  .body-text {
+    font-size: 16px;
+    color: var(--gray-500);
+    line-height: 1.7;
+    max-width: 480px;
+    margin-bottom: 24px;
+  }
+
+  /* ─── COMPONENTS ─────────────────────────── */
+
+  .comp-group {
+    margin-bottom: 40px;
+  }
+
+  .comp-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gray-400);
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .comp-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-sans);
+    font-weight: 500;
+    font-size: 14px;
+    padding: 10px 22px;
+    border-radius: var(--radius-pill);
+    border: 1.5px solid transparent;
+    cursor: pointer;
+    text-decoration: none;
+    line-height: 1;
+    transition: all 0.18s ease;
+    letter-spacing: 0.01em;
+  }
+
+  .btn-primary {
+    background: var(--primary);
+    color: var(--white);
+    border-color: var(--primary);
+  }
+
+  .btn-primary:hover { background: var(--primary-dark); border-color: var(--primary-dark); }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--black);
+    border-color: var(--black);
+  }
+
+  .btn-secondary:hover { background: var(--black); color: var(--white); }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--gray-500);
+    border-color: var(--gray-300);
+  }
+
+  .btn-ghost:hover { border-color: var(--gray-500); color: var(--black); }
+
+  .btn-sm {
+    font-size: 12px;
+    padding: 7px 16px;
+  }
+
+  .btn-lg {
+    font-size: 16px;
+    padding: 14px 32px;
+  }
+
+  /* Badges */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    font-family: var(--font-sans);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: var(--radius-pill);
+  }
+
+  .badge-blue { background: var(--primary-light); color: var(--primary-dark); }
+  .badge-dark { background: var(--black); color: var(--white); }
+  .badge-outline { background: transparent; color: var(--gray-600); border: 1px solid var(--gray-300); }
+  .badge-success { background: #d4f0e3; color: #0d6640; }
+
+  /* Cards */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  .card {
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    background: var(--white);
+  }
+
+  .card-dark {
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    background: var(--black);
+    color: var(--white);
+  }
+
+  .card-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-md);
+    background: var(--primary-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+    font-size: 18px;
+  }
+
+  .card-num {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--primary);
+    margin-bottom: 8px;
+    display: block;
+    text-transform: uppercase;
+  }
+
+  .card-dark .card-num { color: var(--primary-mid); }
+
+  .card h4 {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    line-height: 1.3;
+  }
+
+  .card-dark h4 { color: var(--white); }
+
+  .card p {
+    font-size: 13px;
+    color: var(--gray-500);
+    line-height: 1.6;
+  }
+
+  .card-dark p { color: rgba(255,255,255,0.45); }
+
+  /* Nav */
+  .nav-example {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 24px;
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-lg);
+    margin-bottom: 20px;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+  }
+
+  .nav-link {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--gray-600);
+    text-decoration: none;
+  }
+
+  .nav-link.active { color: var(--black); }
+
+  /* Inputs */
+  .input-field {
+    width: 100%;
+    max-width: 360px;
+    padding: 11px 16px;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    color: var(--black);
+    background: var(--white);
+    border: 1.5px solid var(--gray-300);
+    border-radius: var(--radius-md);
+    outline: none;
+    transition: border-color 0.18s;
+    display: block;
+    margin-bottom: 12px;
+  }
+
+  .input-field::placeholder { color: var(--gray-400); }
+  .input-field:focus { border-color: var(--primary); }
+
+  /* Numbered list style */
+  .numbered-list { list-style: none; }
+
+  .numbered-list li {
+    display: flex;
+    gap: 20px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--gray-200);
+    align-items: flex-start;
+  }
+
+  .numbered-list li:last-child { border-bottom: none; }
+
+  .list-num {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--primary);
+    min-width: 28px;
+    letter-spacing: 0.04em;
+    padding-top: 2px;
+  }
+
+  .list-content h5 {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .list-content p {
+    font-size: 13px;
+    color: var(--gray-500);
+    line-height: 1.6;
+  }
+
+  /* Do / Don't */
+  .do-dont-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .do-card {
+    border: 1.5px solid #b8e8ce;
+    background: #f4fbf7;
+    border-radius: var(--radius-lg);
+    padding: 24px;
+  }
+
+  .dont-card {
+    border: 1.5px solid #f5c0b4;
+    background: #fdf4f2;
+    border-radius: var(--radius-lg);
+    padding: 24px;
+  }
+
+  .verdict {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .verdict.do { color: #0d6640; }
+  .verdict.dont { color: #c0391e; }
+
+  .verdict-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  .verdict.do .verdict-dot { background: #0d6640; }
+  .verdict.dont .verdict-dot { background: #c0391e; }
+
+  /* Spacing scale */
+  .spacing-rows { display: flex; flex-direction: column; gap: 8px; }
+
+  .spacing-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .spacing-bar-wrap { flex: 1; display: flex; align-items: center; }
+
+  .spacing-bar {
+    height: 8px;
+    background: var(--primary);
+    border-radius: 4px;
+    opacity: 0.7;
+  }
+
+  .spacing-meta {
+    min-width: 80px;
+    font-size: 12px;
+    color: var(--gray-500);
+  }
+
+  .spacing-token {
+    font-size: 11px;
+    font-family: 'Courier New', monospace;
+    color: var(--gray-400);
+    min-width: 60px;
+  }
+
+  .spacing-label {
+    font-size: 11px;
+    color: var(--gray-400);
+    min-width: 60px;
+  }
+
+</style>
+</head>
+<body>
+
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <svg viewBox="0 0 2500 2500" xmlns="http://www.w3.org/2000/svg">
+        <path d="M2499.988,336.442l-1145.67,1397.879l0,337.73l-357.434,0l0,-81.319c-81.069,51.562 -176.992,81.519 -279.666,81.519l-717.219,0l0,-357.234l717.219,0c91.321,0 165.989,-74.718 165.989,-166.039c0,-91.321 -74.668,-165.939 -165.989,-165.939l-359.885,0l0,178.642l-357.334,0l0,-535.926l717.219,0c45.661,0 87.171,-18.704 117.278,-48.811c30.057,-30.057 48.711,-71.567 48.711,-117.228c0,-91.321 -74.668,-165.939 -165.989,-165.939l-359.885,0l0,148.235l-357.334,0l0,-505.569l717.219,0c102.674,0 198.597,29.957 279.666,81.519l0,-81.519l357.434,0l0,834.296l683.811,-834.296l461.859,0Z"/>
+        <path d="M2500,2072.063l-461.864,0l-265.833,-324.311l64.385,-78.684l166.544,-203.123l496.767,606.118Z"/>
+      </svg>
+      <div class="sidebar-brand">Bluekick</div>
+    </div>
+
+    <div class="sidebar-label">Foundation</div>
+    <a href="#brand">Brand overview</a>
+    <a href="#colors">Colors</a>
+    <a href="#typography">Typography</a>
+    <a href="#spacing">Spacing</a>
+
+    <div class="sidebar-label">Components</div>
+    <a href="#buttons">Buttons</a>
+    <a href="#badges">Badges</a>
+    <a href="#cards">Cards</a>
+    <a href="#inputs">Inputs</a>
+    <a href="#nav">Navigation</a>
+    <a href="#lists">Lists</a>
+
+    <div class="sidebar-label">Usage</div>
+    <a href="#type-use">Type in use</a>
+    <a href="#do-dont">Do & Don't</a>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main">
+
+    <!-- HEADER -->
+    <div class="ds-header" id="brand">
+      <div class="ds-header-logo">
+        <svg viewBox="0 0 2500 2500" xmlns="http://www.w3.org/2000/svg" width="64" height="64">
+          <path d="M2499.988,336.442l-1145.67,1397.879l0,337.73l-357.434,0l0,-81.319c-81.069,51.562 -176.992,81.519 -279.666,81.519l-717.219,0l0,-357.234l717.219,0c91.321,0 165.989,-74.718 165.989,-166.039c0,-91.321 -74.668,-165.939 -165.989,-165.939l-359.885,0l0,178.642l-357.334,0l0,-535.926l717.219,0c45.661,0 87.171,-18.704 117.278,-48.811c30.057,-30.057 48.711,-71.567 48.711,-117.228c0,-91.321 -74.668,-165.939 -165.989,-165.939l-359.885,0l0,148.235l-357.334,0l0,-505.569l717.219,0c102.674,0 198.597,29.957 279.666,81.519l0,-81.519l357.434,0l0,834.296l683.811,-834.296l461.859,0Z" fill="#1a1a1a"/>
+          <path d="M2500,2072.063l-461.864,0l-265.833,-324.311l64.385,-78.684l166.544,-203.123l496.767,606.118Z" fill="#1a1a1a"/>
+        </svg>
+      </div>
+      <div class="ds-header-text">
+        <h1>Design System</h1>
+        <p>The visual foundation of Bluekick. All brand decisions, component patterns, and usage rules in one place.</p>
+        <div class="ds-header-meta">
+          <div class="meta-item"><span>Version</span><span>1.0</span></div>
+          <div class="meta-item"><span>Stack</span><span>Framer + Web</span></div>
+          <div class="meta-item"><span>Market</span><span>Belgian SMEs</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════ COLORS ════════════════ -->
+    <section class="section" id="colors">
+      <div class="section-eyebrow">Foundation</div>
+      <h2 class="section-title">Colors</h2>
+      <p class="section-desc">Three-color system. Primary blue for CTAs and Instrument Serif accents. Black for all text and structure. White as the universal background.</p>
+
+      <div class="color-grid">
+        <!-- Primary -->
+        <div class="color-card">
+          <div class="color-swatch" style="background: #3c9cff;">
+            <span style="font-size:11px; font-weight:700; color:rgba(255,255,255,0.6); text-transform:uppercase; letter-spacing:0.1em;">Primary</span>
+          </div>
+          <div class="color-info">
+            <div class="color-name">Bluekick Blue</div>
+            <div class="color-hex">#3c9cff</div>
+            <div class="color-role">CTA buttons · Instrument Serif accent · Links · Badges · Highlights</div>
+          </div>
+        </div>
+
+        <!-- Black -->
+        <div class="color-card">
+          <div class="color-swatch" style="background: #1a1a1a;">
+            <span style="font-size:11px; font-weight:700; color:rgba(255,255,255,0.3); text-transform:uppercase; letter-spacing:0.1em;">Black</span>
+          </div>
+          <div class="color-info">
+            <div class="color-name">Bluekick Black</div>
+            <div class="color-hex">#1a1a1a</div>
+            <div class="color-role">All body text · Headings · Logo · Secondary buttons · Dark sections</div>
+          </div>
+        </div>
+
+        <!-- White -->
+        <div class="color-card">
+          <div class="color-swatch" style="background: #fafafa; border-bottom: 1px solid var(--gray-200);">
+            <span style="font-size:11px; font-weight:700; color:var(--gray-400); text-transform:uppercase; letter-spacing:0.1em;">White</span>
+          </div>
+          <div class="color-info">
+            <div class="color-name">Bluekick White</div>
+            <div class="color-hex">#fafafa</div>
+            <div class="color-role">Page backgrounds · Card surfaces · Text on dark sections</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Primary tints -->
+      <p class="comp-label">Primary blue tints — use for light backgrounds and hover states</p>
+      <div class="tint-row">
+        <div class="tint-item">
+          <div class="tint-swatch" style="background:#d6eaff;"></div>
+          <span class="tint-label">Blue 100</span>
+          <span class="tint-hex">#d6eaff</span>
+        </div>
+        <div class="tint-item">
+          <div class="tint-swatch" style="background:#93c8ff;"></div>
+          <span class="tint-label">Blue 200</span>
+          <span class="tint-hex">#93c8ff</span>
+        </div>
+        <div class="tint-item">
+          <div class="tint-swatch" style="background:#5aacff;"></div>
+          <span class="tint-label">Blue 300</span>
+          <span class="tint-hex">#5aacff</span>
+        </div>
+        <div class="tint-item">
+          <div class="tint-swatch" style="background:#3c9cff;"></div>
+          <span class="tint-label">Blue 400 ★</span>
+          <span class="tint-hex">#3c9cff</span>
+        </div>
+        <div class="tint-item">
+          <div class="tint-swatch" style="background:#1a6ec4;"></div>
+          <span class="tint-label">Blue 600</span>
+          <span class="tint-hex">#1a6ec4</span>
+        </div>
+        <div class="tint-item">
+          <div class="tint-swatch" style="background:#0d4a8a;"></div>
+          <span class="tint-label">Blue 800</span>
+          <span class="tint-hex">#0d4a8a</span>
+        </div>
+      </div>
+
+      <!-- Grey scale -->
+      <p class="comp-label">Grey scale — structural, text hierarchy, borders</p>
+      <div class="grey-row">
+        <div class="grey-step" style="background:#fafafa;"></div>
+        <div class="grey-step" style="background:#f4f4f4;"></div>
+        <div class="grey-step" style="background:#e8e8e8;"></div>
+        <div class="grey-step" style="background:#d0d0d0;"></div>
+        <div class="grey-step" style="background:#aaaaaa;"></div>
+        <div class="grey-step" style="background:#777777;"></div>
+        <div class="grey-step" style="background:#444444;"></div>
+        <div class="grey-step" style="background:#1a1a1a;"></div>
+      </div>
+      <div class="grey-labels">
+        <div class="grey-label-item">#fafafa</div>
+        <div class="grey-label-item">#f4f4f4</div>
+        <div class="grey-label-item">#e8e8e8</div>
+        <div class="grey-label-item">#d0d0d0</div>
+        <div class="grey-label-item">#aaaaaa</div>
+        <div class="grey-label-item">#777777</div>
+        <div class="grey-label-item">#444444</div>
+        <div class="grey-label-item">#1a1a1a</div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ TYPOGRAPHY ════════════════ -->
+    <section class="section" id="typography">
+      <div class="section-eyebrow">Foundation</div>
+      <h2 class="section-title">Typography</h2>
+      <p class="section-desc">Two fonts. Satoshi handles everything structural. Instrument Serif Italic appears only as an emotional accent — selected words within headings, always in primary blue.</p>
+
+      <!-- Font cards -->
+      <div class="pairing-grid">
+        <div class="font-card primary">
+          <span class="font-tag">Primary — Satoshi</span>
+          <div class="font-sample-large" style="font-family: var(--font-sans); font-weight: 700;">
+            Aa Bb Cc<br>1 2 3
+          </div>
+          <p style="font-size: 13px; color: var(--gray-500); line-height: 1.6;">All body copy, UI elements, navigation, labels, buttons, headings. The workhorse of the brand.</p>
+          <div class="font-weights">
+            <div class="weight-row"><span style="font-weight:300;">Light — 300</span><span class="weight-name">Body small</span></div>
+            <div class="weight-row"><span style="font-weight:400;">Regular — 400</span><span class="weight-name">Body default</span></div>
+            <div class="weight-row"><span style="font-weight:500;">Medium — 500</span><span class="weight-name">Labels, CTAs</span></div>
+            <div class="weight-row"><span style="font-weight:700;">Bold — 700</span><span class="weight-name">Headings</span></div>
+            <div class="weight-row"><span style="font-weight:900;">Black — 900</span><span class="weight-name">Hero titles</span></div>
+          </div>
+        </div>
+
+        <div class="font-card accent">
+          <span class="font-tag">Accent — Instrument Serif Italic</span>
+          <div class="font-sample-large" style="font-family: var(--font-serif); font-style: italic; font-weight: 400; color: var(--primary);">
+            never had
+          </div>
+          <p style="font-size: 13px; color: var(--gray-500); line-height: 1.6;">Only one style: italic. Only one color: primary blue. Used exclusively for 1–4 emotional words inside Satoshi headings.</p>
+          <div style="margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--gray-200);">
+            <p style="font-size: 12px; color: var(--gray-400); line-height: 1.6;">Never use Instrument Serif for body copy, labels, or buttons. Never use it in black or grey. The contrast between the two fonts is the visual signature of Bluekick.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Type scale -->
+      <p class="comp-label">Type scale</p>
+      <div class="type-specimen">
+        <div class="type-scale-row">
+          <div class="type-meta">
+            <span class="type-token">Display</span>
+            <span class="type-spec">56px · 900 · –0.02em</span>
+          </div>
+          <div class="type-preview-text" style="font-size:56px; font-weight:900; line-height:1.05; letter-spacing:-0.02em;">Bluekick</div>
+        </div>
+        <div class="type-scale-row">
+          <div class="type-meta">
+            <span class="type-token">H1</span>
+            <span class="type-spec">42px · 700 · –0.01em</span>
+          </div>
+          <div class="type-preview-text" style="font-size:42px; font-weight:700; line-height:1.1; letter-spacing:-0.01em;">Your business</div>
+        </div>
+        <div class="type-scale-row">
+          <div class="type-meta">
+            <span class="type-token">H2</span>
+            <span class="type-spec">32px · 700 · –0.01em</span>
+          </div>
+          <div class="type-preview-text" style="font-size:32px; font-weight:700; line-height:1.2; letter-spacing:-0.01em;">Four Services</div>
+        </div>
+        <div class="type-scale-row">
+          <div class="type-meta">
+            <span class="type-token">H3</span>
+            <span class="type-spec">22px · 700 · 0</span>
+          </div>
+          <div class="type-preview-text" style="font-size:22px; font-weight:700; line-height:1.3;">Web Design</div>
+        </div>
+        <div class="type-scale-row">
+          <div class="type-meta">
+            <span class="type-token">H4</span>
+            <span class="type-spec">17px · 700 · 0</span>
+          </div>
+          <div class="type-preview-text" style="font-size:17px; font-weight:700; line-height:1.4;">Direct founder access</div>
+        </div>
+        <div class="type-scale-row">
+          <div class="type-meta">
+            <span class="type-token">Body LG</span>
+            <span class="type-spec">18px · 400 · 0</span>
+          </div>
+          <div class="type-preview-text" style="font-size:18px; font-weight:400; line-height:1.7; color:var(--gray-600);">Solo digital studio near Brussels.</div>
+        </div>
+        <div class="type-scale-row">
+          <div class="type-meta">
+            <span class="type-token">Body</span>
+            <span class="type-spec">16px · 400 · 0</span>
+          </div>
+          <div class="type-preview-text" style="font-size:16px; font-weight:400; line-height:1.7; color:var(--gray-600);">Web design, paid ads, brand identity, and personal branding.</div>
+        </div>
+        <div class="type-scale-row">
+          <div class="type-meta">
+            <span class="type-token">Body SM</span>
+            <span class="type-spec">14px · 400 · 0</span>
+          </div>
+          <div class="type-preview-text" style="font-size:14px; font-weight:400; line-height:1.7; color:var(--gray-500);">Fully responsive on all devices. On-page SEO included from day one.</div>
+        </div>
+        <div class="type-scale-row">
+          <div class="type-meta">
+            <span class="type-token">Label</span>
+            <span class="type-spec">11px · 500 · 0.14em</span>
+          </div>
+          <div class="type-preview-text" style="font-size:11px; font-weight:500; letter-spacing:0.14em; text-transform:uppercase; color:var(--gray-500);">Brussels-based, digital studio</div>
+        </div>
+        <div class="type-scale-row">
+          <div class="type-meta">
+            <span class="type-token">Label Blue</span>
+            <span class="type-spec">11px · 500 · 0.14em</span>
+          </div>
+          <div class="type-preview-text" style="font-size:11px; font-weight:500; letter-spacing:0.14em; text-transform:uppercase; color:var(--primary);">What I do</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ SPACING ════════════════ -->
+    <section class="section" id="spacing">
+      <div class="section-eyebrow">Foundation</div>
+      <h2 class="section-title">Spacing</h2>
+      <p class="section-desc">4px base unit. Generous whitespace is part of the brand's editorial feel.</p>
+
+      <div class="spacing-rows">
+        <div class="spacing-row">
+          <div class="spacing-token">--s-1</div>
+          <div class="spacing-bar-wrap"><div class="spacing-bar" style="width:4px;"></div></div>
+          <div class="spacing-meta">4px</div>
+          <div class="spacing-label">Tight gaps</div>
+        </div>
+        <div class="spacing-row">
+          <div class="spacing-token">--s-2</div>
+          <div class="spacing-bar-wrap"><div class="spacing-bar" style="width:8px;"></div></div>
+          <div class="spacing-meta">8px</div>
+          <div class="spacing-label">Icon gap</div>
+        </div>
+        <div class="spacing-row">
+          <div class="spacing-token">--s-3</div>
+          <div class="spacing-bar-wrap"><div class="spacing-bar" style="width:12px;"></div></div>
+          <div class="spacing-meta">12px</div>
+          <div class="spacing-label">Component gap</div>
+        </div>
+        <div class="spacing-row">
+          <div class="spacing-token">--s-4</div>
+          <div class="spacing-bar-wrap"><div class="spacing-bar" style="width:16px;"></div></div>
+          <div class="spacing-meta">16px</div>
+          <div class="spacing-label">Card padding</div>
+        </div>
+        <div class="spacing-row">
+          <div class="spacing-token">--s-6</div>
+          <div class="spacing-bar-wrap"><div class="spacing-bar" style="width:24px;"></div></div>
+          <div class="spacing-meta">24px</div>
+          <div class="spacing-label">Section gap</div>
+        </div>
+        <div class="spacing-row">
+          <div class="spacing-token">--s-8</div>
+          <div class="spacing-bar-wrap"><div class="spacing-bar" style="width:32px;"></div></div>
+          <div class="spacing-meta">32px</div>
+          <div class="spacing-label">Heading margin</div>
+        </div>
+        <div class="spacing-row">
+          <div class="spacing-token">--s-12</div>
+          <div class="spacing-bar-wrap"><div class="spacing-bar" style="width:48px;"></div></div>
+          <div class="spacing-meta">48px</div>
+          <div class="spacing-label">Section top/bottom</div>
+        </div>
+        <div class="spacing-row">
+          <div class="spacing-token">--s-20</div>
+          <div class="spacing-bar-wrap"><div class="spacing-bar" style="width:80px;"></div></div>
+          <div class="spacing-meta">80px</div>
+          <div class="spacing-label">Page sections</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ BUTTONS ════════════════ -->
+    <section class="section" id="buttons">
+      <div class="section-eyebrow">Components</div>
+      <h2 class="section-title">Buttons</h2>
+      <p class="section-desc">Pill-shaped. Primary blue for the main CTA per page. Black outline for secondary actions. Ghost for de-emphasized options.</p>
+
+      <div class="comp-group">
+        <span class="comp-label">Variants</span>
+        <div class="comp-row">
+          <a href="#" class="btn btn-primary">Book a free call</a>
+          <a href="#" class="btn btn-secondary">See what I do</a>
+          <a href="#" class="btn btn-ghost">Learn more</a>
+        </div>
+      </div>
+
+      <div class="comp-group">
+        <span class="comp-label">Sizes</span>
+        <div class="comp-row">
+          <a href="#" class="btn btn-primary btn-sm">Get started</a>
+          <a href="#" class="btn btn-primary">Book a free call</a>
+          <a href="#" class="btn btn-primary btn-lg">Book a free call</a>
+        </div>
+      </div>
+
+      <div class="comp-group">
+        <span class="comp-label">On dark background</span>
+        <div class="comp-row" style="background: var(--black); padding: 24px; border-radius: var(--radius-lg);">
+          <a href="#" class="btn btn-primary">Book a free call</a>
+          <a href="#" class="btn" style="background:transparent; color:var(--white); border-color:rgba(255,255,255,0.3);">See what I do</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ BADGES ════════════════ -->
+    <section class="section" id="badges">
+      <div class="section-eyebrow">Components</div>
+      <h2 class="section-title">Badges &amp; Tags</h2>
+      <p class="section-desc">Used for section labels, service tags, and status indicators. Always uppercase with generous letter-spacing.</p>
+
+      <div class="comp-group">
+        <span class="comp-label">Styles</span>
+        <div class="comp-row">
+          <span class="badge badge-blue">Web Design</span>
+          <span class="badge badge-dark">Featured</span>
+          <span class="badge badge-outline">Personal Branding</span>
+          <span class="badge badge-success">Active</span>
+        </div>
+      </div>
+
+      <div class="comp-group">
+        <span class="comp-label">Overline label — used above section headings</span>
+        <div style="display: flex; flex-direction: column; gap: 12px;">
+          <div>
+            <span style="font-size:11px; font-weight:500; letter-spacing:0.14em; text-transform:uppercase; color:var(--gray-500);">What I do</span>
+          </div>
+          <div>
+            <span style="font-size:11px; font-weight:500; letter-spacing:0.14em; text-transform:uppercase; color:var(--primary);">Solo studio. Real results.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ CARDS ════════════════ -->
+    <section class="section" id="cards">
+      <div class="section-eyebrow">Components</div>
+      <h2 class="section-title">Cards</h2>
+      <p class="section-desc">Used for services, features, and value props. Light cards on white background, dark cards for featured or contrast sections.</p>
+
+      <div class="card-grid">
+        <div class="card">
+          <span class="card-num">01</span>
+          <h4>You work with me, not a team you never meet</h4>
+          <p>Every project handled from brief to delivery. No account managers, no relay chain.</p>
+        </div>
+        <div class="card">
+          <span class="card-num">02</span>
+          <h4>Trilingual by default, not by request</h4>
+          <p>French, Dutch, and English. Ready for every Belgian client without asking.</p>
+        </div>
+        <div class="card-dark">
+          <span class="card-num">03</span>
+          <h4>Data informs it. Creative makes it land.</h4>
+          <p>Every decision backed by numbers. Every output crafted to convert.</p>
+        </div>
+        <div class="card-dark">
+          <div class="card-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3c9cff" stroke-width="2" stroke-linecap="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+          </div>
+          <h4>Web Design</h4>
+          <p>Framer websites built to convert. Delivered in 2–4 weeks. SEO-ready from day one.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ INPUTS ════════════════ -->
+    <section class="section" id="inputs">
+      <div class="section-eyebrow">Components</div>
+      <h2 class="section-title">Form Inputs</h2>
+      <p class="section-desc">Clean, minimal. Primary border color on focus. Satoshi Regular at 14px.</p>
+
+      <input class="input-field" type="text" placeholder="Your name">
+      <input class="input-field" type="email" placeholder="your@email.com">
+      <input class="input-field" type="text" placeholder="Focused state" style="border-color: var(--primary); outline: none;">
+    </section>
+
+    <!-- ═══════════════ NAV ════════════════ -->
+    <section class="section" id="nav">
+      <div class="section-eyebrow">Components</div>
+      <h2 class="section-title">Navigation</h2>
+      <p class="section-desc">Logo left, links center, primary CTA right. Links in Satoshi Medium. Active state is black.</p>
+
+      <div class="nav-example">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <svg viewBox="0 0 2500 2500" xmlns="http://www.w3.org/2000/svg" width="22" height="22">
+            <path d="M2499.988,336.442l-1145.67,1397.879l0,337.73l-357.434,0l0,-81.319c-81.069,51.562 -176.992,81.519 -279.666,81.519l-717.219,0l0,-357.234l717.219,0c91.321,0 165.989,-74.718 165.989,-166.039c0,-91.321 -74.668,-165.939 -165.989,-165.939l-359.885,0l0,178.642l-357.334,0l0,-535.926l717.219,0c45.661,0 87.171,-18.704 117.278,-48.811c30.057,-30.057 48.711,-71.567 48.711,-117.228c0,-91.321 -74.668,-165.939 -165.989,-165.939l-359.885,0l0,148.235l-357.334,0l0,-505.569l717.219,0c102.674,0 198.597,29.957 279.666,81.519l0,-81.519l357.434,0l0,834.296l683.811,-834.296l461.859,0Z" fill="#1a1a1a"/>
+            <path d="M2500,2072.063l-461.864,0l-265.833,-324.311l64.385,-78.684l166.544,-203.123l496.767,606.118Z" fill="#1a1a1a"/>
+          </svg>
+          <span style="font-size:14px; font-weight:700;">Bluekick</span>
+        </div>
+        <div class="nav-links">
+          <a href="#" class="nav-link active">Home</a>
+          <a href="#" class="nav-link">Services</a>
+          <a href="#" class="nav-link">Pricing</a>
+          <a href="#" class="nav-link">Blog</a>
+        </div>
+        <a href="#" class="btn btn-primary btn-sm">Book a free call</a>
+      </div>
+    </section>
+
+    <!-- ═══════════════ LISTS ════════════════ -->
+    <section class="section" id="lists">
+      <div class="section-eyebrow">Components</div>
+      <h2 class="section-title">Numbered Lists</h2>
+      <p class="section-desc">Used for feature breakdowns and value props. Number in primary blue, title in bold, description in grey.</p>
+
+      <ul class="numbered-list">
+        <li>
+          <span class="list-num">01</span>
+          <div class="list-content">
+            <h5>You work with me, not a team you never meet</h5>
+            <p>I handle every project from brief to delivery. No account managers translating your needs to a junior who translates them again.</p>
+          </div>
+        </li>
+        <li>
+          <span class="list-num">02</span>
+          <div class="list-content">
+            <h5>Trilingual by default, not by request</h5>
+            <p>French, Dutch, and English. Ready for any Belgian client without you having to ask.</p>
+          </div>
+        </li>
+        <li>
+          <span class="list-num">03</span>
+          <div class="list-content">
+            <h5>Data informs it. Creative makes it land.</h5>
+            <p>Every decision starts with a number. Every output is crafted to convert, not just to look good.</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ═══════════════ TYPE IN USE ════════════════ -->
+    <section class="section" id="type-use">
+      <div class="section-eyebrow">Usage</div>
+      <h2 class="section-title">Typography in use</h2>
+      <p class="section-desc">The key signature move: 1–4 words of Instrument Serif Italic in primary blue, embedded inside a Satoshi Bold heading. This creates rhythm, warmth, and brand recognition.</p>
+
+      <!-- Hero example -->
+      <div class="usage-example">
+        <span class="usage-label">Hero heading</span>
+        <span class="eyebrow">Brussels-based, digital studio</span>
+        <h1 class="heading-mix">The digital partner your business <em>never had.</em></h1>
+        <p class="body-text">Bluekick is a solo digital studio near Brussels. I handle web design, paid ads, brand identity, and personal branding for small businesses and independents who are done waiting on agencies.</p>
+        <div style="display:flex; gap:12px; align-items:center;">
+          <a href="#" class="btn btn-primary">Book a free 30-min call</a>
+          <a href="#" class="btn btn-ghost">See what I do</a>
+        </div>
+      </div>
+
+      <!-- Section heading example -->
+      <div class="usage-example">
+        <span class="usage-label">Section heading</span>
+        <span class="eyebrow">Why Bluekick</span>
+        <h2 class="heading-mix" style="font-size:32px;">Built different because it is <em>run different.</em></h2>
+        <p class="body-text">Most studios hand you off to whoever is available that week. At Bluekick, every brief lands on the same desk.</p>
+      </div>
+
+      <!-- Dark section example -->
+      <div class="usage-example" style="background: var(--black);">
+        <span class="usage-label" style="background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.5);">Dark section</span>
+        <span class="eyebrow" style="color: rgba(255,255,255,0.4);">Solo studio. Real results.</span>
+        <h2 class="heading-mix" style="font-size:32px; color: var(--white);">Ready to <em>Win Online?</em></h2>
+        <p class="body-text" style="color: rgba(255,255,255,0.5);">Bluekick handles web design, paid ads, brand identity, and personal branding for businesses that are done waiting on agencies.</p>
+        <a href="#" class="btn btn-primary">Book a free call</a>
+      </div>
+    </section>
+
+    <!-- ═══════════════ DO / DON'T ════════════════ -->
+    <section class="section" id="do-dont">
+      <div class="section-eyebrow">Usage</div>
+      <h2 class="section-title">Do &amp; Don't</h2>
+      <p class="section-desc">Core rules to keep the brand consistent and the typography system intact.</p>
+
+      <div style="display: flex; flex-direction: column; gap: 16px;">
+
+        <div class="do-dont-grid">
+          <div class="do-card">
+            <div class="verdict do"><span class="verdict-dot"></span>Do</div>
+            <p style="font-size:20px; font-weight:700; line-height:1.2;">The partner your business <span style="font-family:var(--font-serif); font-style:italic; color:var(--primary); font-weight:400;">never had.</span></p>
+            <p style="font-size:12px; color:#0d6640; margin-top:10px;">Instrument Serif Italic, primary blue, 1–4 words, inside a Satoshi heading.</p>
+          </div>
+          <div class="dont-card">
+            <div class="verdict dont"><span class="verdict-dot"></span>Don't</div>
+            <p style="font-size:20px; font-weight:400; font-family:var(--font-serif); font-style:italic; line-height:1.2; color:var(--primary);">The digital partner your business never had.</p>
+            <p style="font-size:12px; color:#c0391e; margin-top:10px;">Never use Instrument Serif for the full heading.</p>
+          </div>
+        </div>
+
+        <div class="do-dont-grid">
+          <div class="do-card">
+            <div class="verdict do"><span class="verdict-dot"></span>Do</div>
+            <p style="font-size:14px; color:var(--gray-600);">Use primary blue for one main CTA per page section. Pair with a secondary ghost or outline button.</p>
+            <div style="display:flex; gap:10px; margin-top:12px;">
+              <a href="#" class="btn btn-primary btn-sm">Book a free call</a>
+              <a href="#" class="btn btn-ghost btn-sm">See what I do</a>
+            </div>
+          </div>
+          <div class="dont-card">
+            <div class="verdict dont"><span class="verdict-dot"></span>Don't</div>
+            <p style="font-size:14px; color:var(--gray-600);">Don't stack two primary blue buttons in the same row.</p>
+            <div style="display:flex; gap:10px; margin-top:12px;">
+              <a href="#" class="btn btn-primary btn-sm">Book a free call</a>
+              <a href="#" class="btn btn-primary btn-sm">See what I do</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="do-dont-grid">
+          <div class="do-card">
+            <div class="verdict do"><span class="verdict-dot"></span>Do</div>
+            <p style="font-size:11px; font-weight:500; letter-spacing:0.14em; text-transform:uppercase; color:var(--gray-500); margin-bottom:8px;">What I do</p>
+            <p style="font-size:22px; font-weight:700;">Four Services, One Studio.</p>
+            <p style="font-size:12px; color:#0d6640; margin-top:8px;">Eyebrow labels are grey or primary, all caps, 0.14em spacing.</p>
+          </div>
+          <div class="dont-card">
+            <div class="verdict dont"><span class="verdict-dot"></span>Don't</div>
+            <p style="font-size:14px; font-weight:500; color:#c0391e; margin-bottom:8px;">WHAT I DO</p>
+            <p style="font-size:22px; font-weight:700;">Four Services, One Studio.</p>
+            <p style="font-size:12px; color:#c0391e; margin-top:8px;">Don't use primary blue for eyebrow text on a blue-heavy section — use grey instead.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+</div>
+
+</body>
+</html>
